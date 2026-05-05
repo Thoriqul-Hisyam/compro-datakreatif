@@ -1,0 +1,159 @@
+"use client";
+
+import Image from "next/image";
+import { useState, useEffect } from "react";
+
+export default function Header() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Close mobile menu on resize
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) setMobileOpen(false);
+    };
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const navLinks = [
+    { label: "Home", href: "#home" },
+    { label: "Services", href: "#services" },
+    { label: "About", href: "#about" },
+    { label: "Partners", href: "#clients" },
+  ];
+
+  return (
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+          scrolled
+            ? "py-2"
+            : "py-4"
+        }`}
+      >
+        {/* Floating Pill Container */}
+        <div className={`max-w-6xl mx-auto px-4 transition-all duration-500 ${scrolled ? "px-4" : "px-6"}`}>
+          <nav
+            className={`relative flex justify-between items-center h-16 px-6 lg:px-8 rounded-full transition-all duration-500 ${
+              scrolled
+                ? "bg-surface/70 backdrop-blur-2xl shadow-lg shadow-black/5 border border-border/60"
+                : "bg-surface/40 backdrop-blur-xl border border-border/20"
+            }`}
+          >
+            {/* Logo */}
+            <a href="#home" className="flex items-center space-x-3 group">
+              <div className="relative">
+                <Image
+                  src="/logo dk.png"
+                  alt="PT Data Kreatif"
+                  width={36}
+                  height={36}
+                  className="h-9 w-auto transition-transform duration-300 group-hover:scale-110"
+                  priority
+                />
+              </div>
+              <span className="text-lg font-bold text-foreground tracking-tight hidden sm:block">
+                Data<span className="text-primary">Kreatif</span>
+              </span>
+            </a>
+
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="relative px-4 py-2 text-sm font-medium text-foreground/70 hover:text-foreground rounded-full hover:bg-primary/5 transition-all duration-300 group"
+                >
+                  {link.label}
+                  <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-primary rounded-full transition-all duration-300 group-hover:w-5"></span>
+                </a>
+              ))}
+              
+              {/* CTA Button */}
+              <div className="pl-3">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center px-6 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-primary to-primary-dark rounded-full shadow-md shadow-primary/25 transition-all duration-300 hover:shadow-lg hover:shadow-primary/40 hover:-translate-y-0.5 hover:scale-105"
+                >
+                  <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                  </svg>
+                  Contact Us
+                </a>
+              </div>
+            </div>
+
+            {/* Mobile Hamburger */}
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="md:hidden relative w-10 h-10 rounded-full bg-surface-dim border border-border flex items-center justify-center transition-all hover:bg-primary/10 hover:border-primary/30"
+              aria-label="Toggle menu"
+            >
+              <div className="flex flex-col items-center justify-center w-5 h-5">
+                <span className={`block h-0.5 w-5 bg-foreground rounded-full transition-all duration-300 ${mobileOpen ? "rotate-45 translate-y-[3px]" : ""}`}></span>
+                <span className={`block h-0.5 w-5 bg-foreground rounded-full transition-all duration-300 mt-1 ${mobileOpen ? "opacity-0" : ""}`}></span>
+                <span className={`block h-0.5 w-5 bg-foreground rounded-full transition-all duration-300 mt-1 ${mobileOpen ? "-rotate-45 -translate-y-[7px]" : ""}`}></span>
+              </div>
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile Menu Overlay */}
+      <div
+        className={`fixed inset-0 z-40 transition-all duration-500 ${
+          mobileOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      >
+        {/* Backdrop */}
+        <div
+          className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+          onClick={() => setMobileOpen(false)}
+        ></div>
+
+        {/* Menu Panel */}
+        <div
+          className={`absolute top-24 left-4 right-4 bg-surface/95 backdrop-blur-2xl rounded-3xl border border-border/50 shadow-2xl p-6 transition-all duration-500 ${
+            mobileOpen ? "translate-y-0 opacity-100" : "-translate-y-8 opacity-0"
+          }`}
+        >
+          <div className="flex flex-col space-y-1">
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center px-4 py-3.5 text-base font-medium text-foreground/80 hover:text-foreground hover:bg-primary/5 rounded-2xl transition-all duration-300"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-4 pt-4 border-t border-border/50">
+            <a
+              href="#contact"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-center w-full px-6 py-3.5 text-base font-semibold text-white bg-gradient-to-r from-primary to-primary-dark rounded-2xl shadow-md shadow-primary/25 transition-all duration-300"
+            >
+              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+              Contact Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
