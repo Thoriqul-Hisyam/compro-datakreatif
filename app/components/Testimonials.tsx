@@ -1,24 +1,24 @@
 export default function Testimonials() {
   const testimonials = [
     {
-      name: "John Anderson",
-      position: "CTO, Tech Solutions Inc",
+      name: "dr. H. Ahmad Fauzi, M.Kes",
+      position: "Direktur RSUD",
       content:
-        "DataKreatif completely overhauled our reporting dashboard. The insight we gained in the first month alone paid for the entire project tenfold.",
+        "Implementasi SIMRS.ID sangat mempermudah alur pelayanan rumah sakit kami. Integrasi BPJS Kesehatan VClaim dan SatuSehat Kemenkes berjalan lancar tanpa kendala berarti.",
       rating: 5,
     },
     {
-      name: "Sarah Williams",
-      position: "Operations Manager, Global Corp",
+      name: "Siti Rahmawati, A.Md.PK",
+      position: "Kepala Instalasi Rekam Medis",
       content:
-        "The blend of data rigor and aesthetic beauty is rare. They didn't just give us charts; they gave us a story our stakeholders could finally understand.",
+        "Fitur E-Rekam Medis (EMR) dari SIMRS.ID sangat intuitif dan mudah dipelajari oleh dokter maupun perawat. Proses akreditasi rumah sakit kami kemarin sangat terbantu oleh sistem ini.",
       rating: 5,
     },
     {
-      name: "Michael Chen",
-      position: "CEO, Innovation Labs",
+      name: "dr. Hendra Wijaya, Sp.PD",
+      position: "Ketua Komite Medik",
       content:
-        "Their web development team created a modern, scalable platform that transformed our business operations. Highly recommended!",
+        "Sistem e-prescribing dan SOAP digital sangat efisien. Dokter spesialis bisa meresepkan obat langsung dari poli dan terintegrasi otomatis ke depo farmasi tanpa antrean fisik.",
       rating: 5,
     },
   ];
@@ -29,13 +29,13 @@ export default function Testimonials() {
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-20">
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-            <span className="text-sm font-semibold tracking-wide text-primary-dark uppercase">Testimonials</span>
+            <span className="text-sm font-bold tracking-wide text-primary uppercase">Testimoni Pengguna</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">
-            What Our Clients Say
+          <h2 className="text-4xl md:text-5xl font-extrabold text-foreground mb-6">
+            Apa Kata Mereka Tentang Kami
           </h2>
-          <p className="text-lg text-foreground/70 font-light">
-            Don't just take our word for it - hear from some of our satisfied clients
+          <p className="text-lg text-foreground/70 font-normal">
+            Kepercayaan dari para direktur, dokter, dan staf administrasi faskes di seluruh Indonesia.
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default function Testimonials() {
               </div>
 
               {/* Content */}
-              <p className="text-foreground/80 leading-relaxed mb-6 italic flex-grow font-light">
+              <p className="text-foreground/80 leading-relaxed mb-6 italic flex-grow font-normal">
                 "{testimonial.content}"
               </p>
 
@@ -78,7 +78,7 @@ export default function Testimonials() {
 
               {/* Author */}
               <div className="flex items-center pt-6 border-t border-border/40">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary-dark font-bold text-lg border border-primary/20">
+                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-lg border border-primary/20">
                   {testimonial.name.charAt(0)}
                 </div>
                 <div className="ml-4">

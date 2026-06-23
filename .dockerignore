@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+.git
+.gitignore
+.vscode
+*.md
+LICENSE
+Dockerfile
+.dockerignore
+.github

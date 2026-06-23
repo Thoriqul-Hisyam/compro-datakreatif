@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fcfcfc;
-  --foreground: #1a1a1a;
-  --primary: #A3C070;
-  --primary-dark: #8ba65d;
+  --background: #fdfdfd;
+  --foreground: #0f172a;
+  --primary: #0891b2; /* Readable Cyan/Teal (matches logo #61C6E0) */
+  --primary-dark: #0e7490;
+  --primary-light: #61c6e0; /* Exact Cyan from Logo */
+  --accent: #a18b06; /* Readable Gold/Yellow (matches logo #DCD613) */
+  --accent-dark: #7d6c04;
+  --accent-light: #dcd613; /* Exact Gold/Yellow from Logo */
   --surface: #ffffff;
-  --surface-dim: #f3f4f6;
-  --border: #e5e7eb;
+  --surface-dim: #f8fafc;
+  --border: #e2e8f0;
 }
 
 @theme inline {
@@ -15,6 +19,10 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-accent-light: var(--accent-light);
   --color-surface: var(--surface);
   --color-surface-dim: var(--surface-dim);
   --color-border: var(--border);
@@ -23,12 +31,16 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0f1115;
-    --foreground: #f3f4f6;
-    --primary: #A3C070;
-    --primary-dark: #b6cf87;
-    --surface: #1e2128;
-    --surface-dim: #2a2e37;
+    --background: #0b0f19;
+    --foreground: #f1f5f9;
+    --primary: #61c6e0; /* Exact Cyan from Logo (bright in dark mode) */
+    --primary-dark: #0891b2;
+    --primary-light: #a5f3fc;
+    --accent: #dcd613; /* Exact Gold/Yellow from Logo (bright in dark mode) */
+    --accent-dark: #a18b06;
+    --accent-light: #fef08a;
+    --surface: #111827;
+    --surface-dim: #1f2937;
     --border: #374151;
   }
 }
