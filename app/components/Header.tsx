@@ -17,7 +17,7 @@ export default function Header() {
   // Close mobile menu on resize
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth >= 768) setMobileOpen(false);
+      if (window.innerWidth >= 1024) setMobileOpen(false);
     };
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
@@ -41,7 +41,7 @@ export default function Header() {
         }`}
       >
         {/* Floating Pill Container */}
-        <div className={`max-w-6xl mx-auto px-4 transition-all duration-500 ${scrolled ? "px-4" : "px-6"}`}>
+        <div className={`max-w-7xl mx-auto px-4 transition-all duration-500 ${scrolled ? "px-4" : "px-6"}`}>
           <nav
             className={`relative flex justify-between items-center h-16 px-6 lg:px-8 rounded-full transition-all duration-500 ${
               scrolled
@@ -65,12 +65,12 @@ export default function Header() {
             </a>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-1">
+            <div className="hidden lg:flex items-center space-x-1 lg:space-x-1.5">
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className="relative px-4 py-2 text-sm font-semibold text-foreground/75 hover:text-primary rounded-full hover:bg-primary/5 transition-all duration-300 group"
+                  className="relative px-3 py-2 text-sm font-semibold text-foreground/75 hover:text-primary rounded-full hover:bg-primary/5 transition-all duration-300 group whitespace-nowrap"
                 >
                   {link.label}
                   <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-accent rounded-full transition-all duration-300 group-hover:w-5"></span>
@@ -94,7 +94,7 @@ export default function Header() {
             {/* Mobile Hamburger */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden relative w-10 h-10 rounded-full bg-surface-dim border border-border flex items-center justify-center transition-all hover:bg-primary/10 hover:border-primary/30"
+              className="lg:hidden relative w-10 h-10 rounded-full bg-surface-dim border border-border flex items-center justify-center transition-all hover:bg-primary/10 hover:border-primary/30"
               aria-label="Toggle menu"
             >
               <div className="flex flex-col items-center justify-center w-5 h-5">
