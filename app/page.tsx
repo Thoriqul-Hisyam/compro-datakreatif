@@ -20,8 +20,8 @@ export default function Home() {
         <Services />
         <Integration />
         <About />
-        <Testimonials />
-        <Clients />
+        {/* <Testimonials /> */}
+        {/* <Clients /> */}
         <FAQ />
         <Contact />
       </main>
