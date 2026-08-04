@@ -46,6 +46,8 @@ jobs:
                 image: ${{ secrets.DOCKER_USERNAME }}/compro-datakreatif:latest
                 ports:
                   - "3002:3000"
+                environment:
+                  SHEETS_WEBHOOK_URL: "${{ secrets.SHEETS_WEBHOOK_URL }}"
                 restart: always
             EOF
 

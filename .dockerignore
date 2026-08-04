@@ -10,3 +10,6 @@ LICENSE
 Dockerfile
 .dockerignore
 .github
+
+# env files are injected at container runtime, not baked into the image
+.env*

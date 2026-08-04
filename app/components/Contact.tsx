@@ -11,6 +11,24 @@ export default function Contact() {
   const [kebutuhan, setKebutuhan] = useState("");
 
   const handleSubmit = () => {
+    // Fire-and-forget: tidak di-await agar window.open di bawah masih dianggap
+    // hasil langsung dari klik pengguna (browser memblokir popup yang terbuka
+    // setelah sebuah await/async gap).
+    fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nama,
+        faskes,
+        whatsapp,
+        email,
+        kebutuhan,
+        source: "Formulir Pengajuan Demo",
+      }),
+    }).catch(() => {
+      // Jangan blokir lead ke WA meskipun gagal tersimpan ke sheet.
+    });
+
     const lines = [
       "Halo SIMRS.ID, saya ingin mengajukan permintaan demo.",
       "",
