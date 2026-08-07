@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { LeadCaptureProvider } from "./components/LeadCapture";
 
@@ -233,6 +234,18 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col font-sans">
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-XN2KLHRRJD"
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-XN2KLHRRJD');
+          `}
+        </Script>
         <LeadCaptureProvider>{children}</LeadCaptureProvider>
       </body>
     </html>
