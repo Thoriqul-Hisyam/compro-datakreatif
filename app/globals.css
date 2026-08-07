@@ -67,7 +67,7 @@ body {
 
 @keyframes marquee {
   0% { transform: translateX(0%); }
-  100% { transform: translateX(-100%); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-blob {
@@ -76,6 +76,15 @@ body {
 
 .animate-marquee {
   animation: marquee 30s linear infinite;
+}
+
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-heroFade {
+  animation: heroFade 0.6s ease-out both;
 }
 
 .animation-delay-2000 {

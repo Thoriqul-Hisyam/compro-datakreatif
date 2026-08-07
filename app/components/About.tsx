@@ -97,9 +97,9 @@ export default function About() {
           
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-8 space-y-4 text-center lg:text-left text-white">
-              <h3 className="text-2xl md:text-3xl font-extrabold">Siap Bertransformasi Menjadi Rumah Sakit Digital?</h3>
+              <h3 className="text-2xl md:text-3xl font-extrabold">Rumah Sakit Anda Siap Menuju Paperless?</h3>
               <p className="text-white/80 font-normal max-w-2xl text-sm md:text-base leading-relaxed">
-                SIMRS.ID menyediakan skema lisensi pemakaian fleksibel termasuk akses database penuh, memastikan rumah sakit memiliki kontrol mutlak atas data pelayanan mandiri.
+                SIMRS.ID membantu rumah sakit Anda meninggalkan pencatatan manual dan beralih penuh ke sistem paperless, dengan skema lisensi fleksibel termasuk akses database penuh untuk kontrol mutlak atas data pelayanan.
               </p>
             </div>
             <div className="lg:col-span-4 flex justify-center lg:justify-end">

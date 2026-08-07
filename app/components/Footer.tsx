@@ -27,7 +27,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="leading-relaxed mb-8 max-w-md font-light text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              SIMRS.ID adalah aplikasi Sistem Informasi Manajemen Rumah Sakit & Rekam Medis Elektronik No. 1 di Indonesia yang terstandarisasi Kemenkes RI dan BPJS Kesehatan.
+              SIMRS.ID adalah aplikasi Sistem Informasi Manajemen Rumah Sakit & Rekam Medis Elektronik yang beroperasi sejak 2014 dan dipercaya oleh berbagai faskes dan klinik di Indonesia.
             </p>
             <div className="flex space-x-4">
               <button

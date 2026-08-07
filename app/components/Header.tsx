@@ -25,6 +25,7 @@ export default function Header() {
 
   const navLinks = [
     { label: "Home", href: "/#home" },
+    { label: "Tentang Kami", href: "/#about" },
     { label: "Fitur & Modul", href: "/#features" },
     { label: "Integrasi", href: "/#integration" },
     { label: "Mengapa Kami", href: "/#why-choose-us" },
