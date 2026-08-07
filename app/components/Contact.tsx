@@ -69,6 +69,7 @@ export default function Contact() {
               src="/contact_simrs.png"
               alt="SIMRS.ID Team collaborating"
               fill
+              sizes="(min-width: 1024px) 576px, 100vw"
               className="object-cover"
             />
             {/* Gradient Overlay */}

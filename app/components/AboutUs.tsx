@@ -73,6 +73,7 @@ export default function AboutUs() {
                 src="/about_team.png"
                 alt="Tim SIMRS.ID"
                 fill
+                sizes="(min-width: 1024px) 576px, 100vw"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent"></div>

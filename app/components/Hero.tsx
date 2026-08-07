@@ -84,6 +84,7 @@ function HeroPhotoFrame({ src, alt }: { src: string; alt: string }) {
         src={src}
         alt={alt}
         fill
+        sizes="576px"
         className="object-cover hover:scale-105 transition-transform duration-700"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent"></div>
@@ -225,6 +226,7 @@ function HeroVisual({ id }: { id: string }) {
           src="/hero_simrs.png"
           alt="SIMRS.ID Dashboard Mockup"
           fill
+          sizes="576px"
           className="object-cover hover:scale-105 transition-transform duration-700"
           priority
         />
@@ -372,19 +374,23 @@ export default function Hero() {
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center">
                 {SLIDES.map((s, i) => (
                   <button
                     key={s.id}
                     type="button"
                     onClick={() => handleSelect(i)}
                     aria-label={`Ke slide ${i + 1}`}
-                    className={`h-2 rounded-full transition-all duration-300 ${
-                      i === active
-                        ? "w-8 bg-primary"
-                        : "w-2 bg-border hover:bg-primary/40"
-                    }`}
-                  />
+                    className="flex items-center justify-center h-6 px-2"
+                  >
+                    <span
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        i === active
+                          ? "w-8 bg-primary"
+                          : "w-2 bg-border hover:bg-primary/40"
+                      }`}
+                    />
+                  </button>
                 ))}
               </div>
 

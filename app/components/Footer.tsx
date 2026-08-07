@@ -33,6 +33,7 @@ export default function Footer() {
               <button
                 type="button"
                 onClick={() => openLeadForm("Footer Social Icon")}
+                aria-label="Chat WhatsApp"
                 className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 border hover:bg-primary hover:border-primary group"
                 style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.1)' }}
               >
@@ -42,6 +43,7 @@ export default function Footer() {
               </button>
               <a
                 href="https://instagram.com"
+                aria-label="Instagram SIMRS.ID"
                 className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 border hover:bg-accent hover:border-accent group"
                 style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.1)' }}
               >
@@ -139,6 +141,7 @@ export default function Footer() {
       <button
         type="button"
         onClick={() => openLeadForm("Floating WhatsApp Widget")}
+        aria-label="Chat WhatsApp"
         className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-green-500 rounded-full shadow-2xl hover:bg-green-600 transition-all duration-300 hover:scale-110 active:scale-95"
       >
         <svg className="w-7 h-7 text-white fill-current" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
