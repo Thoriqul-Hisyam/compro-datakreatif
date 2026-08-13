@@ -14,6 +14,9 @@ import {
   LayoutDashboard,
   Calculator,
   CheckCircle2,
+  Settings2,
+  Workflow,
+  Puzzle,
 } from "lucide-react";
 
 const SLIDES = [
@@ -36,8 +39,10 @@ const SLIDES = [
     badge: "Kepatuhan BPJS & SatuSehat",
     title: (
       <>
-        <span className="block">Bridging & Berkas</span>
-        <span className="block mt-2 text-primary">Sesuai Standar.</span>
+        <span className="block">Bridging & Pemberkasan BPJS</span>
+        <span className="block mt-2 text-primary">
+          Mudah, Satu Sehat Terkoneksi.
+        </span>
       </>
     ),
     description:
@@ -50,8 +55,8 @@ const SLIDES = [
     badge: "Didesain Untuk Nakes",
     title: (
       <>
-        <span className="block">Kerja Tanpa Ribet.</span>
-        <span className="block mt-2 text-primary">E-RM Untuk Nakes.</span>
+        <span className="block">ERM User Friendly</span>
+        <span className="block mt-2 text-primary">Mudah dan Praktis!</span>
       </>
     ),
     description:
@@ -64,14 +69,30 @@ const SLIDES = [
     badge: "Jasa Medis Transparan",
     title: (
       <>
-        <span className="block">Resep & Dokter,</span>
-        <span className="block mt-2 text-primary">Otomatis & Akurat.</span>
+        <span className="block">Hitung Jasa & Resep</span>
+        <span className="block mt-2 text-primary">
+          Otomatis, Cepat, Akurat!
+        </span>
       </>
     ),
     description:
       "Berapa lama waktu terkuras rekap fee dokter & jasa resep tiap akhir bulan? Ucapkan selamat tinggal pada kalkulasi manual — sistem kami hitung semuanya instan, transparan, dan akurat hingga digit terakhir.",
     ctaLabel: "Buktikan Akurasinya",
     ctaHref: "#services",
+  },
+  {
+    id: "custom",
+    badge: "Kustomisasi Tanpa Batas",
+    title: (
+      <>
+        <span className="block">Ready to Custom,</span>
+        <span className="block mt-2 text-primary">Sesuai Alur RS.</span>
+      </>
+    ),
+    description:
+      "Setiap faskes punya alur kerja yang unik. SIMRS.ID siap disesuaikan mengikuti SOP dan kebutuhan spesifik rumah sakit, puskesmas, atau klinik Anda — tanpa memaksa tim Anda mengubah cara kerja demi sistem.",
+    ctaLabel: "Diskusikan Kebutuhan Anda",
+    ctaHref: "#contact",
   },
 ];
 
@@ -218,6 +239,53 @@ function HeroVisual({ id }: { id: string }) {
     );
   }
 
+  if (id === "custom") {
+    const items = [
+      {
+        icon: Workflow,
+        title: "Alur Kerja Fleksibel",
+        desc: "Menyesuaikan SOP faskes Anda",
+      },
+      {
+        icon: Puzzle,
+        title: "Modul Sesuai Kebutuhan",
+        desc: "Aktifkan fitur yang relevan saja",
+      },
+      {
+        icon: Settings2,
+        title: "Konfigurasi Mandiri",
+        desc: "Atur tampilan & laporan sendiri",
+      },
+    ];
+
+    return (
+      <>
+        <HeroPhotoFrame
+          src="/hero_software.png"
+          alt="Kustomisasi alur kerja SIMRS.ID sesuai kebutuhan rumah sakit"
+        />
+
+        <div className="absolute bottom-5 left-0 right-5 bg-surface/90 backdrop-blur-xl p-4 rounded-3xl shadow-xl shadow-black/5 border border-white/40 animate-heroFade flex flex-col gap-2">
+          {items.map(({ icon: Icon, title, desc }) => (
+            <div key={title} className="flex items-center gap-3">
+              <div className="w-9 h-9 flex-shrink-0 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                <Icon className="w-4.5 h-4.5" />
+              </div>
+              <div>
+                <p className="text-xs font-extrabold text-foreground leading-tight">
+                  {title}
+                </p>
+                <p className="text-[11px] text-foreground/60 leading-tight">
+                  {desc}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </>
+    );
+  }
+
   // "trust"
   return (
     <>
@@ -330,7 +398,7 @@ export default function Hero() {
             {/* Main Heading */}
             <h1
               key={`title-${slide.id}`}
-              className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-foreground leading-tight animate-heroFade h-[112px] md:h-[142px] lg:h-[172px] flex flex-col justify-center overflow-hidden"
+              className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-foreground leading-tight animate-heroFade min-h-[112px] md:min-h-[142px] lg:min-h-[172px] flex flex-col justify-center"
             >
               {slide.title}
             </h1>
