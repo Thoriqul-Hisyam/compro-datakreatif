@@ -69,7 +69,7 @@ const SLIDES = [
     badge: "Jasa Medis Transparan",
     title: (
       <>
-        <span className="block">Hitung Jasa & Resep</span>
+        <span className="block">Hitung Jasa Dokter & Jasa Resep</span>
         <span className="block mt-2 text-primary">
           Otomatis, Cepat, Akurat!
         </span>
