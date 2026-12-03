@@ -1,171 +1,255 @@
-import { Check, ArrowRight, Sparkles } from "lucide-react";
+"use client";
 
-const tiers = [
+import { useCallback, useState } from "react";
+import { Check, ArrowRight, Table2 } from "lucide-react";
+import PackageMatrixModal from "./PackageMatrixModal";
+import type { SeriesKey } from "./matrixData";
+
+type Tier = {
+  name: string;
+  price: string;
+  target: string;
+  positioning: string;
+  features: string[];
+  exclusive?: boolean;
+};
+
+const clinicTiers: Tier[] = [
   {
-    name: "LITE",
+    name: "STARTER",
+    price: "Rp 150 rb – 499 rb",
+    target: "Praktik mandiri / dokter praktik",
+    positioning: "Digitalisasi pelayanan dasar",
     features: [
-      "18 Modul utama pelayanan dasar",
-      "Future custom",
-      "KSO non source code (bulanan/tahunan)",
-      "Support Online 7x24 Jam (Tiket)",
+      "Pendaftaran, antrean, RME dasar & resep elektronik",
+      "Kasir / billing & tindakan medis dasar",
+      "Stok obat dasar & laporan pendapatan dasar",
     ],
-    ctaLabel: "Konsultasi Harga",
-    highlighted: false,
   },
   {
-    name: "Professional",
-    tagline: "Paling Ideal",
+    name: "ESSENTIAL",
+    price: "Rp 600 rb – 3,49 jt",
+    target: "Klinik pratama",
+    positioning: "Pelayanan klinik terintegrasi",
     features: [
-      "24 Modul pelayanan",
-      "Minor custom",
-      "OTC, KSO sourcecode (bulanan/tahunan), KSO Non sourcecode",
-      "Support online 7x24 Jam (Tiket/WA)",
+      "SOAP elektronik, multi-poli & laporan farmasi",
+      "Integrasi SATUSEHAT & jasa dokter otomatis",
+      "Laboratorium, pembelian obat & laporan pendapatan",
     ],
-    ctaLabel: "Pilih Paket",
-    highlighted: true,
   },
   {
-    name: "Enterprise",
+    name: "GROWTH",
+    price: "Rp 3,5 jt – 7,99 jt",
+    target: "Klinik rawat inap",
+    positioning: "Pelayanan dan operasional klinik",
     features: [
-      "24 Modul pelayanan + Keuangan + Kepegawaian + Aset",
-      "Major custom",
-      "OTC, KSO sourcecode, KSO Non sourcecode",
-      "Support online 7x24 Jam (Tiket/WA)",
-      "EOS (Implementor)",
+      "Rawat inap, kamar & tempat tidur, billing rawat inap",
+      "Web booking, pembelian obat & laboratorium",
+      "Integrasi SATUSEHAT & dashboard manajemen",
     ],
-    ctaLabel: "Konsultasi Harga",
-    highlighted: false,
   },
   {
-    name: "Exclusive",
+    name: "PRIME",
+    price: "Rp 8 jt – 15 jt",
+    target: "Klinik utama / RS pratama",
+    positioning: "Paket klinik paling lengkap",
+    exclusive: true,
     features: [
-      "24 Modul pelayanan + Keuangan + Kepegawaian + Aset",
-      "Major custom",
-      "OTC, KSO sourcecode (bulanan/tahunan)",
-      "Support online 7x24 Jam (Tiket/WA)",
-      "EOS (Implementor + Programer)",
+      "Radiologi, klaim BPJS lengkap & pengelolaan aset",
+      "Multi-cabang, dashboard pelayanan & pengelolaan SDM",
+      "AI Voice-to-Text SOAP & AI Analytics",
     ],
-    ctaLabel: "Konsultasi Harga",
-    highlighted: false,
   },
 ];
 
+const hospitalTiers: Tier[] = [
+  {
+    name: "LITE",
+    price: "Rp 10 – 17,5 juta",
+    target: "RS pratama / RS tipe D kecil",
+    positioning: "SIMRS inti untuk operasional RS",
+    features: [
+      "Pelayanan inti: rawat jalan, rawat inap, IGD & RME",
+      "Farmasi, billing & jasa dokter otomatis",
+      "BPJS VClaim, Antrean Online & SATUSEHAT",
+    ],
+  },
+  {
+    name: "PROFESSIONAL",
+    price: "Rp 17,5 – 27,5 juta",
+    target: "RS tipe D / C",
+    positioning: "SIMRS lengkap dan back office",
+    features: [
+      "Pelayanan lengkap termasuk OK, ICU & VK",
+      "Back office: gudang, jadwal kerja & pemeliharaan",
+      "Dashboard direksi, laporan RL & indikator mutu",
+    ],
+  },
+  {
+    name: "ENTERPRISE",
+    price: "Rp 28 – 40 juta",
+    target: "RS tipe C besar / B",
+    positioning: "Integrasi, manajemen, dashboard, dan AI",
+    features: [
+      "Akuntansi GL, anggaran, aset & SDM",
+      "Monitoring SDM & aset, KPI / EIS",
+      "AI Voice-to-Text SOAP, AI Text-to-Voice & CRM WhatsApp",
+    ],
+  },
+  {
+    name: "EXCLUSIVE",
+    price: "Mulai Rp 40 juta",
+    target: "RS tipe B besar / A",
+    positioning: "Solusi komprehensif dan custom enterprise",
+    exclusive: true,
+    features: [
+      "Seluruh modul utama, multi-gedung & custom workflow",
+      "AI Claim, AI Analytics & Business Intelligence",
+      "Bridging laboratorium, PACS & asuransi",
+    ],
+  },
+];
+
+const seriesTabs: { key: SeriesKey; label: string }[] = [
+  { key: "clinic", label: "Clinic Series" },
+  { key: "hospital", label: "Hospital Series" },
+];
+
 export default function Pricing() {
+  const [series, setSeries] = useState<SeriesKey>("clinic");
+  const [matrixOpen, setMatrixOpen] = useState(false);
+  const closeMatrix = useCallback(() => setMatrixOpen(false), []);
+
+  const tiers = series === "clinic" ? clinicTiers : hospitalTiers;
+
   return (
-    <section id="pricing" className="py-24 bg-surface-dim relative overflow-hidden">
+    <section id="pricing" className="py-24 bg-surface relative overflow-hidden">
       {/* Decorative Blob */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary/5 rounded-full mix-blend-multiply filter blur-3xl opacity-70"></div>
 
-      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 z-10">
+      <div className="relative w-full px-6 lg:px-12 xl:px-16 z-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-12">
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
             <span className="text-sm font-bold tracking-wide text-primary uppercase">
-              Investasi Terbaik
+              Katalog Paket &amp; Harga
             </span>
           </div>
           <h2 className="text-4xl md:text-5xl font-extrabold text-foreground mb-6">
-            Pilihan Paket <span className="text-primary">SIMRS</span>
-            <span className="text-accent">.ID</span>
+            Empat Paket <span className="text-primary">SIMRS</span>
+            <span className="text-accent">.ID</span> untuk{" "}
+            {series === "clinic" ? "Klinik" : "Rumah Sakit"}
           </h2>
           <p className="text-lg text-foreground/70 font-normal">
-            Pilih paket yang paling sesuai dengan skala dan kebutuhan
-            fasilitas kesehatan Anda.
+            Paket disusun bertingkat agar Anda dapat memilih solusi sesuai skala operasional,
+            kompleksitas pelayanan, kebutuhan integrasi, dan tingkat pengelolaan manajemen.
           </p>
         </div>
 
-        {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {tiers.map((tier) => (
-            <div
-              key={tier.name}
-              className={
-                tier.highlighted
-                  ? "relative flex flex-col gap-6 p-8 rounded-3xl bg-gradient-to-br from-primary to-accent text-white shadow-2xl shadow-primary/20 lg:-translate-y-3"
-                  : "relative flex flex-col gap-6 p-8 rounded-3xl bg-surface border border-border/60 hover:border-primary/40 hover:shadow-lg transition-all duration-300"
-              }
-            >
-              {tier.tagline && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white text-primary text-[11px] font-extrabold shadow-lg whitespace-nowrap">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  {tier.tagline}
-                </span>
-              )}
-
-              <h3
-                className={
-                  tier.highlighted
-                    ? "text-2xl font-extrabold"
-                    : "text-2xl font-extrabold text-foreground"
-                }
+        {/* Series Tabs */}
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {seriesTabs.map((t) => {
+            const isActive = t.key === series;
+            return (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setSeries(t.key)}
+                className={`px-5 py-3 rounded-xl text-sm font-bold transition-all duration-300 border ${
+                  isActive
+                    ? "bg-primary text-white border-primary shadow-md shadow-primary/20"
+                    : "bg-surface text-foreground/70 border-border hover:bg-surface-dim"
+                }`}
               >
-                {tier.name}
-              </h3>
-
-              <ul className="space-y-3 flex-1">
-                {tier.features.map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5">
-                    <Check
-                      className={
-                        tier.highlighted
-                          ? "w-4 h-4 mt-0.5 shrink-0 text-white"
-                          : "w-4 h-4 mt-0.5 shrink-0 text-primary"
-                      }
-                    />
-                    <span
-                      className={
-                        tier.highlighted
-                          ? "text-sm text-white/90 leading-relaxed"
-                          : "text-sm text-foreground/70 leading-relaxed"
-                      }
-                    >
-                      {feature}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href="#contact"
-                className={
-                  tier.highlighted
-                    ? "inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-primary hover:text-accent font-extrabold rounded-full shadow-lg transition-all duration-300 hover:scale-105"
-                    : "inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary/10 text-primary hover:bg-primary hover:text-white font-extrabold rounded-full transition-all duration-300"
-                }
-              >
-                {tier.ctaLabel}
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          ))}
+                {t.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* KSO Highlight */}
-        <div className="mt-16 bg-surface border border-border/60 rounded-3xl p-8 md:p-12 shadow-sm relative overflow-hidden">
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-8 space-y-4 text-center lg:text-left">
-              <h3 className="text-2xl md:text-3xl font-extrabold text-foreground">
-                Mau Lebih Mudah? Gunakan Metode KSO
-              </h3>
-              <p className="text-foreground/70 font-normal max-w-2xl text-sm md:text-base leading-relaxed">
-                Model Kerja Sama Operasional (KSO). Kami berinvestasi pada
-                biaya implementasi, pelatihan, dan lisensi. Rumah Sakit cukup
-                membayar berdasarkan jumlah pasien (pay-per-use) atau biaya
-                tetap per bulan. Tidak ada beban investasi awal yang besar!
-              </p>
-            </div>
-            <div className="lg:col-span-4 flex justify-center lg:justify-end">
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-8 py-4 bg-primary hover:bg-primary-dark text-white font-extrabold rounded-full shadow-lg shadow-primary/25 transition-all duration-300 hover:scale-105"
-              >
-                Tanya Detail KSO
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+        {/* Pricing Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {tiers.map((tier) => {
+            const dark = !!tier.exclusive;
+            const cardClass = dark
+              ? "relative flex flex-col justify-between gap-6 p-7 rounded-3xl bg-foreground text-surface shadow-lg"
+              : "relative flex flex-col justify-between gap-6 p-7 rounded-3xl bg-surface-dim border border-border/60 hover:border-primary/40 hover:shadow-lg transition-all duration-300";
+            const muted = dark ? "text-surface/70" : "text-foreground/60";
+
+            return (
+              <div key={`${series}-${tier.name}`} className={cardClass}>
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <span
+                      className={`inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                        dark ? "bg-accent/20 text-accent" : "bg-primary/10 text-primary"
+                      }`}
+                    >
+                      {tier.target}
+                    </span>
+                    <h3 className="text-xl font-extrabold">{tier.name}</h3>
+                    <p className={`text-xs leading-relaxed ${muted}`}>{tier.positioning}</p>
+                    <div className={`text-2xl font-extrabold ${dark ? "text-accent" : "text-primary"}`}>
+                      {tier.price}{" "}
+                      <span className={`text-xs font-semibold ${muted}`}>/bln*</span>
+                    </div>
+                  </div>
+
+                  <ul
+                    className={`space-y-2 pt-3 border-t text-xs ${
+                      dark ? "border-white/15 text-surface/80" : "border-border/60 text-foreground/70"
+                    }`}
+                  >
+                    {tier.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2">
+                        <Check className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${dark ? "text-accent" : "text-emerald-600"}`} />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <a
+                  href="#contact"
+                  className={`inline-flex items-center justify-center gap-2 w-full px-6 py-3 rounded-xl font-extrabold text-sm transition-all duration-300 ${
+                    dark
+                      ? "bg-accent text-white hover:opacity-90"
+                      : "bg-primary/10 text-primary hover:bg-primary hover:text-white"
+                  }`}
+                >
+                  Konsultasi Paket {tier.name.charAt(0) + tier.name.slice(1).toLowerCase()}
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="text-center text-[11px] text-foreground/50 mt-8 max-w-4xl mx-auto leading-relaxed">
+          *Harga indikatif per bulan untuk skema KSO non-source code / sewa, bukan quotation final. Belum
+          termasuk PPN, implementasi, EOS, server/cloud, perangkat, integrasi pihak ketiga, kuota atau
+          biaya pemakaian AI, serta pekerjaan custom khusus kecuali dinyatakan lain dalam penawaran.
+        </p>
+
+        {/* Matrix Button */}
+        <div className="flex justify-center mt-10">
+          <button
+            type="button"
+            onClick={() => setMatrixOpen(true)}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-primary hover:bg-primary-dark text-white font-extrabold text-sm shadow-lg shadow-primary/20 transition-all duration-300 hover:-translate-y-0.5"
+          >
+            <Table2 className="w-4 h-4" />
+            Lihat Matrix Fitur
+          </button>
         </div>
       </div>
+
+      <PackageMatrixModal
+        open={matrixOpen}
+        onClose={closeMatrix}
+        series={series}
+        onSeriesChange={setSeries}
+      />
     </section>
   );
 }

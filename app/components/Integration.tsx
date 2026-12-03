@@ -1,61 +1,52 @@
-import {
-  FileSearch,
-  Receipt,
-  History,
-  Pill,
-  HeartPulse,
-  Building2,
-  ListOrdered,
-  Layers,
-  CheckCircle2,
-} from "lucide-react";
+import { Network, HeartPulse, Hospital, CalendarClock, FileSearch, Pill, ReceiptText } from "lucide-react";
 
-const modules = [
+const bridges = [
   {
-    icon: Building2,
+    icon: Network,
+    code: "Modul 01",
     title: "PCare (Primary Care)",
-    description:
-      "Modul khusus FKTP (Puskesmas/Klinik) untuk pencatatan pelayanan tingkat pertama.",
+    desc: "Dukungan khusus FKTP/Klinik untuk pencatatan dan sinkronisasi pelayanan tingkat pertama.",
   },
   {
-    icon: ListOrdered,
-    title: "Antrean Online",
-    description:
-      "Modul sinkronisasi nomor antrean pendaftaran faskes dengan aplikasi Mobile JKN.",
+    icon: CalendarClock,
+    code: "Modul 02",
+    title: "Antrean Online Mobile JKN",
+    desc: "Sinkronisasi jadwal dokter, booking antrean, dan pembaruan task ID pelayanan secara terpadu.",
   },
   {
     icon: FileSearch,
+    code: "Modul 03",
     title: "VClaim (Virtual Claim)",
-    description:
-      "Modul untuk pengecekan kepesertaan, pembuatan SEP (Surat Eligibilitas Peserta), rujukan, dan kontrol pelayanan.",
+    desc: "Pengecekan kepesertaan, penerbitan SEP, surat kontrol, hingga pengelolaan rujukan tanpa input ganda.",
   },
   {
-    icon: History,
+    icon: Hospital,
+    code: "Modul 04",
     title: "i-Care JKN",
-    description:
-      "Modul layanan informasi riwayat pelayanan kesehatan pasien masa lalu dari server BPJS yang diintegrasikan ke rekam medis.",
+    desc: "Akses informasi riwayat pelayanan pasien dari server BPJS untuk membantu kontinuitas pelayanan dokter.",
   },
   {
     icon: HeartPulse,
-    title: "ERM / RME",
-    description:
-      "Modul pertukaran data klinis pasien yang terhubung langsung ke platform Satu Sehat Kemenkes serta sistem rujukan BPJS.",
+    code: "Modul 05",
+    title: "RME & SATUSEHAT (HL7 FHIR)",
+    desc: "Pertukaran data organisasi, lokasi, nakes, pasien, kunjungan, dan data klinis sesuai use case SATUSEHAT.",
+    accent: true,
   },
   {
     icon: Pill,
+    code: "Modul 06",
     title: "Apotek Online / Farmasi",
-    description:
-      "Modul integrasi resep elektronik, validasi obat program BPJS, dan e-resep dengan sistem farmasi rumah sakit atau apotek jejaring.",
+    desc: "Integrasi e-resep, validasi obat program BPJS, dan pencatatan pelayanan farmasi rumah sakit.",
   },
   {
-    icon: Receipt,
-    title: "E-Klaim (INA-CBGs)",
-    description:
-      "Modul penghubung SIMRS dengan aplikasi grouper Kemenkes/BPJS untuk proses koding diagnosis dan penagihan biaya rawat inap/jalan.",
+    icon: ReceiptText,
+    code: "Modul 07",
+    title: "E-Klaim (INA-CBGs) & Verifikasi Internal",
+    desc: "Menghubungkan data pelayanan dan penunjang ke proses koding diagnosis serta penyiapan dokumen pendukung klaim agar lebih tertata dan meminimalkan kekurangan berkas.",
+    accent: true,
+    wide: true,
   },
 ];
-
-const certifications = ["BPJS Kesehatan", "SatuSehat Kemenkes"];
 
 export default function Integration() {
   return (
@@ -63,91 +54,64 @@ export default function Integration() {
       {/* Decorative Blob */}
       <div className="absolute top-1/2 -right-24 w-96 h-96 bg-accent/5 rounded-full mix-blend-multiply filter blur-3xl opacity-75"></div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <div className="w-full px-6 lg:px-12 xl:px-16 relative z-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
             <span className="text-sm font-bold text-accent tracking-wide uppercase">
-              Konektivitas & Ekosistem
+              Konektivitas &amp; Interoperabilitas
             </span>
           </div>
-
           <h2 className="text-4xl md:text-5xl font-black text-foreground tracking-tight leading-tight mb-6">
-            <span className="text-primary">SIMRS.ID</span> Telah Terintegrasi
-            Dengan Berbagai Platform
+            Terhubung ke Ekosistem <span className="text-primary">BPJS Kesehatan</span>{" "}
+            &amp; <span className="text-accent">SATUSEHAT</span>
           </h2>
-
           <p className="text-lg text-foreground/70 leading-relaxed font-normal">
-            Seluruh modul bridging BPJS Kesehatan dan SatuSehat Kemenkes
-            berjalan otomatis di latar belakang, memastikan kelancaran layanan
-            dan kepatuhan penuh terhadap regulasi kesehatan terbaru di
-            Indonesia.
+            Integrasi eksternal dikelola secara terstruktur melalui proses onboarding,
+            pemantauan pengiriman data, serta penanganan error agar alur pelayanan dan
+            administrasi klaim berjalan lancar sesuai standar HL7 FHIR.
           </p>
         </div>
 
-        {/* Asymmetric Layout: Sticky Summary + Module Timeline */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Left - Sticky Summary */}
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28 space-y-6">
-              <div className="bg-gradient-to-br from-primary to-accent rounded-3xl p-8 text-white shadow-xl shadow-primary/10 relative overflow-hidden">
-                <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
-                <div className="relative z-10">
-                  <Layers className="w-9 h-9 mb-4 opacity-90" />
-                  <div className="text-5xl font-extrabold leading-none">7</div>
-                  <p className="text-sm font-bold uppercase tracking-widest mt-2 opacity-90">
-                    Modul Bridging Aktif
-                  </p>
-                  <p className="text-sm text-white/80 mt-4 leading-relaxed">
-                    Terhubung langsung ke server BPJS Kesehatan & SatuSehat
-                    Kemenkes, tanpa perlu integrasi manual.
-                  </p>
-                </div>
-              </div>
+        {/* Summary Strip */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 bg-gradient-to-br from-primary to-accent text-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-primary/10 mb-10">
+          <div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-5xl font-extrabold leading-none">7</span>
+              <span className="text-sm font-bold uppercase tracking-widest">Jalur Integrasi Utama</span>
+            </div>
+            <p className="text-sm text-white/85 mt-3 max-w-2xl leading-relaxed">
+              Cakupan bridging dan use case diaktifkan sesuai jenis faskes, kontrak layanan,
+              dan kesiapan kredensial masing-masing rumah sakit.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <span className="px-3 py-1.5 rounded-lg bg-white text-primary text-xs font-bold">BPJS Kesehatan</span>
+            <span className="px-3 py-1.5 rounded-lg bg-white text-primary text-xs font-bold">SATUSEHAT HL7 FHIR</span>
+          </div>
+        </div>
 
-              <div className="bg-surface-dim border border-border/60 rounded-3xl p-6">
-                <p className="text-xs font-bold text-foreground/50 uppercase tracking-widest mb-4">
-                  Sertifikasi & Kepatuhan
-                </p>
-                <ul className="space-y-3">
-                  {certifications.map((cert) => (
-                    <li
-                      key={cert}
-                      className="flex items-center gap-2.5 text-sm font-bold text-foreground/70"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
-                      {cert}
-                    </li>
-                  ))}
-                </ul>
+        {/* 7 Bridging Cards */}
+        <div className="grid sm:grid-cols-2 gap-5">
+          {bridges.map(({ icon: Icon, code, title, desc, accent, wide }) => (
+            <div
+              key={code}
+              className={`group p-6 rounded-2xl bg-surface-dim border border-border/80 hover:border-primary/40 hover:shadow-lg transition-all duration-300 flex gap-4 ${
+                wide ? "sm:col-span-2" : ""
+              }`}
+            >
+              <div className="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                <Icon className="w-6 h-6" />
+              </div>
+              <div>
+                <span className={`text-[11px] font-bold uppercase tracking-wider ${accent ? "text-accent" : "text-primary"}`}>
+                  {code}
+                </span>
+                <h3 className="font-extrabold text-foreground text-lg mt-0.5 mb-1.5 leading-snug">{title}</h3>
+                <p className="text-sm text-foreground/60 leading-relaxed font-light">{desc}</p>
               </div>
             </div>
-          </div>
-
-          {/* Right - Module Timeline */}
-          <div className="lg:col-span-8">
-            {modules.map(({ icon: Icon, title, description }, index) => (
-              <div key={title} className="relative flex gap-6 pb-10 last:pb-0">
-                {index !== modules.length - 1 && (
-                  <div className="absolute left-7 top-14 bottom-0 w-px bg-border" />
-                )}
-                <div className="relative z-10 shrink-0 w-14 h-14 rounded-2xl bg-primary/10 text-primary flex items-center justify-center border-4 border-surface shadow-sm">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <div className="pt-1.5">
-                  <span className="text-[11px] font-bold text-accent uppercase tracking-widest">
-                    Modul {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-lg font-extrabold text-foreground mt-1 mb-1.5 leading-snug">
-                    {title}
-                  </h3>
-                  <p className="text-sm text-foreground/60 leading-relaxed font-light">
-                    {description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
     </section>

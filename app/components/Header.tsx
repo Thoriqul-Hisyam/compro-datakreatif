@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -29,6 +30,7 @@ export default function Header() {
     { label: "Fitur & Modul", href: "/#features" },
     { label: "Integrasi", href: "/#integration" },
     { label: "Mengapa Kami", href: "/#why-choose-us" },
+    { label: "Paket & Kerja Sama", href: "/#pricing" },
     { label: "Klien & Mitra", href: "/#clients" },
     { label: "FAQ", href: "/#faq" },
     { label: "Whitelabel", href: "/whitelabel" },
@@ -41,21 +43,21 @@ export default function Header() {
           scrolled ? "py-2" : "py-4"
         }`}
       >
-        {/* Floating Pill Container */}
-        <div className={`max-w-7xl mx-auto px-4 transition-all duration-500 ${scrolled ? "px-4" : "px-6"}`}>
+        {/* Floating Pill Container - Fluid */}
+        <div className={`w-full transition-all duration-500 ${scrolled ? "px-4 sm:px-6 lg:px-10" : "px-4 sm:px-6 lg:px-12"}`}>
           <nav
-            className={`relative flex justify-between items-center h-16 px-6 lg:px-8 rounded-full transition-all duration-500 ${
+            className={`relative flex justify-between items-center h-16 px-5 lg:px-8 rounded-full transition-all duration-500 ${
               scrolled
                 ? "bg-surface/90 backdrop-blur-2xl shadow-lg shadow-black/5 border border-border/80"
                 : "bg-surface/50 backdrop-blur-xl border border-border/30"
             }`}
           >
             {/* Logo */}
-            <a href="/#home" className="flex items-center space-x-3 group">
+            <Link href="/#home" className="flex items-center space-x-3 group shrink-0">
               <div className="relative w-10 h-10 flex items-center justify-center bg-white/80 rounded-xl p-1 shadow-sm border border-border/50 group-hover:scale-105 transition-transform duration-300">
-                <img 
-                  src="/logo%20dk.png" 
-                  alt="SIMRS.ID Logo" 
+                <img
+                  src="/logo%20dk.png"
+                  alt="SIMRS.ID Logo"
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -63,32 +65,32 @@ export default function Header() {
                 <span className="text-primary">SIMRS</span>
                 <span className="text-accent">.ID</span>
               </span>
-            </a>
+            </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center space-x-1 lg:space-x-1.5">
+            <div className="hidden lg:flex items-center space-x-0.5 xl:space-x-1">
               {navLinks.map((link) => (
-                <a
+                <Link
                   key={link.label}
                   href={link.href}
-                  className="relative px-3 py-2 text-sm font-semibold text-foreground/75 hover:text-primary rounded-full hover:bg-primary/5 transition-all duration-300 group whitespace-nowrap"
+                  className="relative px-2.5 xl:px-3 py-2 text-xs xl:text-sm font-semibold text-foreground/75 hover:text-primary rounded-full hover:bg-primary/5 transition-all duration-300 group whitespace-nowrap"
                 >
                   {link.label}
                   <span className="absolute bottom-1 left-1/2 -translate-x-1/2 w-0 h-0.5 bg-accent rounded-full transition-all duration-300 group-hover:w-5"></span>
-                </a>
+                </Link>
               ))}
-              
+
               {/* CTA Button */}
-              <div className="pl-3">
-                <a
+              <div className="pl-2 xl:pl-3 shrink-0">
+                <Link
                   href="/#contact"
-                  className="inline-flex items-center px-6 py-2.5 text-sm font-bold text-white bg-gradient-to-r from-primary to-primary-light rounded-full shadow-md shadow-primary/25 hover:from-accent hover:to-accent-light transition-all duration-300 hover:shadow-lg hover:shadow-accent/40 hover:-translate-y-0.5 hover:scale-105"
+                  className="inline-flex items-center px-5 py-2.5 text-xs xl:text-sm font-bold text-white bg-gradient-to-r from-primary to-primary-light rounded-full shadow-md shadow-primary/25 hover:from-accent hover:to-accent-light transition-all duration-300 hover:shadow-lg hover:shadow-accent/40 hover:-translate-y-0.5 hover:scale-105 whitespace-nowrap"
                 >
                   <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
                   Hubungi Kami
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -128,19 +130,19 @@ export default function Header() {
         >
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center px-4 py-3.5 text-base font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 rounded-2xl transition-all duration-300"
+                className="flex items-center px-4 py-3 text-base font-semibold text-foreground/80 hover:text-primary hover:bg-primary/5 rounded-2xl transition-all duration-300"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
 
           <div className="mt-4 pt-4 border-t border-border/50">
-            <a
+            <Link
               href="/#contact"
               onClick={() => setMobileOpen(false)}
               className="flex items-center justify-center w-full px-6 py-3.5 text-base font-bold text-white bg-gradient-to-r from-primary to-primary-light rounded-2xl shadow-md shadow-primary/25 hover:from-accent hover:to-accent-light transition-all duration-300"
@@ -149,7 +151,7 @@ export default function Header() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
               Hubungi Kami
-            </a>
+            </Link>
           </div>
         </div>
       </div>

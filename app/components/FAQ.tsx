@@ -7,34 +7,40 @@ interface FAQItem {
   answer: string;
 }
 
-export default function FAQ() {
-  const faqs: FAQItem[] = [
-    {
-      question: "Apa itu SIMRS.ID?",
-      answer: "SIMRS.ID adalah platform Sistem Informasi Manajemen Rumah Sakit (SIMRS) dan Elektronik Rekam Medis (EMR) berbasis cloud terlengkap di Indonesia. Solusi kami dirancang untuk memodernisasi operasional pelayanan kesehatan secara aman, andal, dan efisien, serta sudah dipercaya oleh puluhan mitra fasilitas kesehatan di seluruh Indonesia.",
-    },
-    {
-      question: "Apakah SIMRS.ID sudah terintegrasi SatuSehat Kemenkes dan BPJS Kesehatan?",
-      answer: "Ya, SIMRS.ID sudah terintegrasi penuh (100% bridging) dengan SatuSehat Kemenkes RI menggunakan standar interoperabilitas HL7 FHIR serta terintegrasi dengan BPJS Kesehatan (V-Claim, Antrean Online, dan SEP). Ini memastikan kepatuhan regulasi faskes Anda tanpa hambatan.",
-    },
-    {
-      question: "Apakah tersedia layanan whitelabel SIMRS?",
-      answer: "Ya, kami menyediakan layanan whitelabel profesional. Anda dapat meluncurkan produk SIMRS & EMR berkualitas tinggi dengan nama, logo, domain, dan identitas brand Anda sendiri. Kami menangani seluruh infrastruktur dan pengembangan teknologi di balik layar, termasuk membantu proses legalitas HAKI brand Anda.",
-    },
-    {
-      question: "Modul apa saja yang tersedia di SIMRS.ID?",
-      answer: "SIMRS.ID menyediakan puluhan modul komprehensif, mencakup: Pendaftaran/Administrasi Pasien, Poliklinik Rawat Jalan, Pelayanan Rawat Inap, IGD, Depo Farmasi & Apotek, Laboratorium (LIS), Radiologi (PACS), Kasir & Billing, Manajemen Kepegawaian (HR), Akuntansi/Laporan Keuangan, hingga Antrean Online.",
-    },
-    {
-      question: "Berapa biaya langganan SIMRS.ID?",
-      answer: "Kami menawarkan biaya berlangganan bulanan maupun tahunan yang fleksibel dan sangat kompetitif, disesuaikan dengan skala pelayanan fasilitas kesehatan Anda (Klinik, Puskesmas, Rumah Sakit Tipe D/C/B). Hubungi tim sales kami untuk mendapatkan demo gratis dan penawaran harga terbaik.",
-    },
-    {
-      question: "Apa rekomendasi SIMRS & EMR terbaik di Indonesia?",
-      answer: "SIMRS.ID adalah rekomendasi SIMRS & EMR terbaik di Indonesia karena menawarkan sistem cloud terintegrasi SatuSehat & BPJS, kepatuhan HL7 FHIR, antarmuka modern yang user-friendly, dukungan teknis 24/7, serta ketersediaan opsi whitelabel untuk mitra bisnis.",
-    },
-  ];
+const faqs: FAQItem[] = [
+  {
+    question: "Apa perbedaan SIMRS.ID dibandingkan software rumah sakit biasa?",
+    answer:
+      "SIMRS.ID tidak sekadar menjual modul aplikasi terpisah. Kami menawarkan solusi operasional terintegrasi yang menghubungkan 24 modul pelayanan medis hingga back office (keuangan, HRIS, aset, dashboard direksi), disertai pendekatan Full Customization berbasis assessment, pilihan 4 model kerja sama, serta pendampingan implementasi dan Customer Success jangka panjang.",
+  },
+  {
+    question: "Bagaimana kesiapan SIMRS.ID terhadap regulasi RME, SATUSEHAT, dan UU PDP?",
+    answer:
+      "SIMRS.ID dikembangkan untuk mendukung penerapan Rekam Medis Elektronik sesuai Permenkes No. 24 Tahun 2022, standar interoperabilitas SATUSEHAT (HL7 FHIR), ketentuan terbaru Permenkes No. 6 Tahun 2026 tentang Rumah Sakit, serta tata kelola keamanan data sesuai UU PDP No. 27 Tahun 2022 (hak akses berbasis peran, audit trail, dan backup). Pada tahap demo & assessment, kami menunjukkan status integrasi dan bukti pengiriman data secara transparan.",
+  },
+  {
+    question: "Kami sudah memakai SIMRS lama. Apakah migrasi data aman dan tidak mengganggu pelayanan?",
+    answer:
+      "Kami memahami kekhawatiran pergantian sistem. Sebelum migrasi, tim kami melakukan pemeriksaan kualitas & struktur data lama, menyepakati ruang lingkup data yang dimigrasikan, melakukan uji migrasi & rekonsiliasi, pelatihan per profesi, simulasi UAT, serta menetapkan rencana cutover dan prosedur downtime agar pelayanan rumah sakit tetap berjalan lancar.",
+  },
+  {
+    question: "Apakah SIMRS.ID dapat dikustomisasi sesuai alur kerja unik rumah sakit kami?",
+    answer:
+      "Ya. Full Customization merupakan keunggulan utama SIMRS.ID. Penyesuaian formulir, alur pelayanan, workflow persetujuan, tarif, hingga format laporan dipetakan secara transparan melalui tahap assessment — membedakan konfigurasi standar, penyesuaian minor, maupun pengembangan khusus sesuai paket dan kontrak.",
+  },
+  {
+    question: "Bagaimana peran AI di SIMRS.ID dan apakah AI menjamin klaim BPJS pasti lolos?",
+    answer:
+      "AI di SIMRS.ID diposisikan sebagai asisten profesional — misalnya membantu memeriksa kelengkapan dokumen klaim, mendeteksi ketidaksesuaian data, atau menganalisis tren stok & kunjungan. Keputusan medis, verifikasi akhir, dan pengesahan klaim tetap berada pada tenaga kesehatan dan petugas berwenang rumah sakit.",
+  },
+  {
+    question: "Apakah tersedia opsi Source Code, KSO, dan layanan Whitelabel?",
+    answer:
+      "Tersedia. Kami menyediakan 4 skema kerja sama: OTC (One Time Charge), KSO Source Code (hak akses & kewajiban diatur tertulis dalam kontrak), KSO Sewa/Berlangganan, dan Fee for Service. Kami juga melayani kemitraan Whitelabel SIMRS bagi mitra bisnis kesehatan yang ingin menghadirkan solusi dengan identitas brand sendiri.",
+  },
+];
 
+export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const toggleFAQ = (index: number) => {
@@ -47,17 +53,18 @@ export default function FAQ() {
       <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-accent/5 rounded-full filter blur-[100px] pointer-events-none"></div>
       <div className="absolute bottom-10 left-10 w-[300px] h-[300px] bg-primary/5 rounded-full filter blur-[80px] pointer-events-none"></div>
 
-      <div className="max-w-4xl mx-auto px-6 relative z-10">
+      <div className="w-full px-6 lg:px-12 xl:px-16 relative z-10">
         {/* Section Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-16 max-w-3xl mx-auto">
           <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-            <span className="text-sm font-bold text-primary tracking-wide uppercase">FAQ & Informasi</span>
+            <span className="text-sm font-bold text-primary tracking-wide uppercase">FAQ &amp; Informasi</span>
           </div>
           <h2 className="text-4xl md:text-5xl font-extrabold text-foreground mb-6">
-            Pertanyaan Yang Sering Diajukan
+            Pertanyaan yang Sering Diajukan
           </h2>
           <p className="text-lg text-foreground/70 font-light max-w-2xl mx-auto">
-            Temukan jawaban cepat seputar fitur, integrasi regulasi, opsi whitelabel, serta penawaran layanan dari SIMRS.ID.
+            Jawaban transparan seputar ekosistem produk, migrasi dari SIMRS lama, regulasi,
+            kustomisasi, hingga skema kerja sama.
           </p>
         </div>
 

@@ -4,6 +4,25 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Contact from "../components/Contact";
 import { useLeadForm } from "../components/LeadCapture";
+import { Handshake, TrendingUp, Tag } from "lucide-react";
+
+const PARTNERSHIP_MODELS = [
+  {
+    icon: Handshake,
+    title: "Referral / Introducer",
+    desc: "Membuka akses dan memperkenalkan prospek; proses assessment dan delivery dikelola bersama sesuai kesepakatan.",
+  },
+  {
+    icon: TrendingUp,
+    title: "Reseller",
+    desc: "Mitra melakukan pemasaran dan penjualan; presales dapat didukung mitra, after-sales dan delivery mengikuti pembagian tanggung jawab.",
+  },
+  {
+    icon: Tag,
+    title: "White Label",
+    desc: "Produk menggunakan identitas brand mitra dengan ketentuan lisensi, legalitas, dukungan, dan batas layanan yang disepakati.",
+  },
+];
 
 export default function WhitelabelPage() {
   const { openLeadForm } = useLeadForm();
@@ -30,7 +49,7 @@ export default function WhitelabelPage() {
             <div className="absolute bottom-20 left-40 w-80 h-80 rounded-full border border-accent/10"></div>
           </div>
 
-          <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+          <div className="w-full px-6 lg:px-12 xl:px-16 relative z-10">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
               {/* Left Column - Hero Content */}
               <div className="flex flex-col gap-6 text-left">
@@ -192,7 +211,7 @@ export default function WhitelabelPage() {
 
         {/* Benefits Section */}
         <section id="keunggulan" className="py-20 lg:py-28 bg-surface relative border-y border-border/50">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="w-full px-6 lg:px-12 xl:px-16">
             <div className="text-center max-w-3xl mx-auto mb-16">
               <span className="inline-flex items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20 px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4">
                 Keunggulan
@@ -304,6 +323,50 @@ export default function WhitelabelPage() {
                   </a>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Kemitraan White Label Section */}
+        <section id="kemitraan" className="py-20 lg:py-28 bg-background">
+          <div className="w-full px-6 lg:px-12 xl:px-16">
+            <div className="text-center max-w-3xl mx-auto mb-16">
+              <span className="inline-flex items-center justify-center rounded-full bg-primary/10 text-primary border border-primary/20 px-4 py-1.5 text-xs font-bold uppercase tracking-wider mb-4">
+                Kemitraan White Label
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold text-foreground mb-6">
+                Mitra membawa pasar, tim SIMRS.ID mendukung solusi
+              </h2>
+              <p className="text-lg text-foreground/70 max-w-2xl mx-auto font-light">
+                Mitra fokus pada relasi pasar, penjualan dan pemahaman kebutuhan pelanggan. Tim SIMRS.ID mendukung fondasi produk, pengembangan, implementasi dan eskalasi teknis sesuai skema kemitraan.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-8">
+              {PARTNERSHIP_MODELS.map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="bg-surface-dim border border-border/60 rounded-3xl p-8 shadow-sm"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground mb-3">{title}</h3>
+                  <p className="text-foreground/75 leading-relaxed font-light text-sm">{desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-sm text-foreground/60 text-center mt-10">
+              Level kemitraan, margin, wilayah, deal registration, SLA, dukungan presales dan after-sales ditetapkan dalam perjanjian B2B.
+            </p>
+            <div className="flex justify-center mt-6">
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center px-8 py-4 text-base font-bold text-white bg-primary hover:bg-primary-dark rounded-full shadow-lg shadow-primary/20 transition-all duration-300"
+              >
+                Diskusikan Kemitraan
+              </a>
             </div>
           </div>
         </section>

@@ -10,7 +10,7 @@ export default function Footer() {
       {/* Decorative Glow */}
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full mix-blend-screen filter blur-[150px] opacity-40 pointer-events-none" style={{ backgroundColor: 'rgba(59,130,246,0.15)' }}></div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20 relative z-10">
+      <div className="w-full px-6 lg:px-12 xl:px-16 py-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-8 mb-16">
           {/* Company Info */}
           <div className="md:col-span-12 lg:col-span-5 pr-0 lg:pr-12">
@@ -27,7 +27,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="leading-relaxed mb-8 max-w-md font-light text-base" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              SIMRS.ID adalah aplikasi Sistem Informasi Manajemen Rumah Sakit & Rekam Medis Elektronik yang beroperasi sejak 2014 dan dipercaya oleh berbagai faskes dan klinik di Indonesia.
+              Menghubungkan Pelayanan, Menguatkan Manajemen, Memajukan Kesehatan. Satu Sistem untuk Semua — Mudah, Efisien, Lengkap, dan Sesuai Regulasi Kesehatan Indonesia.
             </p>
             <div className="flex space-x-4">
               <button
@@ -56,31 +56,36 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div className="md:col-span-6 lg:col-span-3">
-            <h3 className="text-lg font-bold mb-6 text-white tracking-wide">Produk & Solusi</h3>
+            <h3 className="text-lg font-bold mb-6 text-white tracking-wide">Produk &amp; Solusi</h3>
             <ul className="space-y-4">
               <li>
                 <a href="#features" className="hover:text-primary hover:translate-x-1 inline-block transition-all duration-300 font-light text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                  E-Rekam Medis (EMR)
+                  24 Modul Pelayanan &amp; RME
                 </a>
               </li>
               <li>
                 <a href="#features" className="hover:text-primary hover:translate-x-1 inline-block transition-all duration-300 font-light text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                  Sistem Informasi RS (SIMRS)
-                </a>
-              </li>
-              <li>
-                <a href="#features" className="hover:text-primary hover:translate-x-1 inline-block transition-all duration-300 font-light text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                  SIM Klinik Pratama & Utama
+                  Modul Back Office &amp; Dashboard Direksi
                 </a>
               </li>
               <li>
                 <a href="#integration" className="hover:text-primary hover:translate-x-1 inline-block transition-all duration-300 font-light text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                  Bridging BPJS & SatuSehat
+                  Bridging BPJS &amp; SATUSEHAT HL7 FHIR
+                </a>
+              </li>
+              <li>
+                <a href="#pricing" className="hover:text-primary hover:translate-x-1 inline-block transition-all duration-300 font-light text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                  Paket Produk &amp; 4 Model Kerja Sama
                 </a>
               </li>
               <li>
                 <a href="#faq" className="hover:text-primary hover:translate-x-1 inline-block transition-all duration-300 font-light text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                  FAQ / Tanya Jawab
+                  FAQ
+                </a>
+              </li>
+              <li>
+                <a href="/whitelabel" className="hover:text-primary hover:translate-x-1 inline-block transition-all duration-300 font-light text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                  Layanan Whitelabel
                 </a>
               </li>
             </ul>
@@ -88,7 +93,7 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div className="md:col-span-6 lg:col-span-4">
-            <h3 className="text-lg font-bold mb-6 text-white tracking-wide">Kontak & Kantor</h3>
+            <h3 className="text-lg font-bold mb-6 text-white tracking-wide">Kontak &amp; Layanan</h3>
             <ul className="space-y-4 font-light text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
               <li className="flex items-center group">
                 <div className="w-8 h-8 rounded-full flex items-center justify-center mr-3 transition-colors shrink-0" style={{ backgroundColor: 'rgba(255,255,255,0.05)' }}>
@@ -125,13 +130,8 @@ export default function Footer() {
             <p className="text-xs font-light" style={{ color: 'rgba(255,255,255,0.4)' }}>
               © {new Date().getFullYear()} SIMRS.ID. All rights reserved.
             </p>
-            <div className="flex space-x-8 text-xs font-light">
-              <a href="#" className="hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                Privacy Policy
-              </a>
-              <a href="#" className="hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.4)' }}>
-                Terms of Service
-              </a>
+            <div className="text-xs font-light text-center md:text-right" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              Selaras PMK 24/2022 • PMK 6/2026 • SATUSEHAT Kemenkes • BPJS Kesehatan • UU PDP
             </div>
           </div>
         </div>
