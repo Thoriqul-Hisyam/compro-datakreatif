@@ -1,0 +1,66 @@
+name: Web Compro (Demo)
+on:
+  push:
+    branches:
+      - demo
+
+jobs:
+  build-and-deploy-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_ACCESS_TOKEN }}
+
+      - name: Build and push Docker image (demo tag)
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/compro-datakreatif:demo
+          cache-from: type=gha,scope=demo
+          cache-to: type=gha,mode=max,scope=demo
+
+      - name: Deploy demo via SSH
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: 22
+          script: |
+            mkdir -p /home/developer/compro-datakreatif-demo && cd /home/developer/compro-datakreatif-demo
+
+            cat <<'EOF' > docker-compose.yml
+            name: compro-datakreatif-demo
+            services:
+              app:
+                image: ${{ secrets.DOCKER_USERNAME }}/compro-datakreatif:demo
+                ports:
+                  - "3003:3000"
+                environment:
+                  SHEETS_WEBHOOK_URL: "${{ secrets.SHEETS_WEBHOOK_URL_DEMO || secrets.SHEETS_WEBHOOK_URL }}"
+                restart: always
+            EOF
+
+            # Cek apakah butuh sudo untuk menjalankan docker
+            if ! docker ps > /dev/null 2>&1; then
+              CMD_PREFIX="sudo"
+            else
+              CMD_PREFIX=""
+            fi
+
+            echo "${{ secrets.DOCKER_ACCESS_TOKEN }}" | $CMD_PREFIX docker login -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+            $CMD_PREFIX docker compose pull
+            $CMD_PREFIX docker compose up -d
+            $CMD_PREFIX docker image prune -f

@@ -189,10 +189,12 @@ export default function Pricing() {
                     </span>
                     <h3 className="text-xl font-extrabold">{tier.name}</h3>
                     <p className={`text-xs leading-relaxed ${muted}`}>{tier.positioning}</p>
+                    {/* Harga disembunyikan sementara
                     <div className={`text-2xl font-extrabold ${dark ? "text-accent" : "text-primary"}`}>
                       {tier.price}{" "}
                       <span className={`text-xs font-semibold ${muted}`}>/bln*</span>
                     </div>
+                    */}
                   </div>
 
                   <ul
