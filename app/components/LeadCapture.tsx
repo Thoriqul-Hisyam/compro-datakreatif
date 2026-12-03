@@ -53,7 +53,7 @@ export function LeadCaptureProvider({ children }: { children: ReactNode }) {
     });
 
     const lines = [
-      "Halo SIMRS.ID, saya ingin bertanya lebih lanjut.",
+      "Halo Tim SIMRS.ID, saya ingin bertanya lebih lanjut.",
       "",
       `*Nama:* ${nama}`,
       `*Faskes/RS:* ${faskes}`,

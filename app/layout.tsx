@@ -13,32 +13,24 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://simrs.id"),
   title: {
-    default: "SIMRS.ID - Sistem Informasi Manajemen Rumah Sakit & Rekam Medis Elektronik Terbaik di Indonesia",
+    default: "SIMRS.ID — Teknologi Terintegrasi yang Mudah, Lengkap dan Sesuai Regulasi",
     template: "%s | SIMRS.ID",
   },
   description:
-    "SIMRS.ID adalah platform Sistem Informasi Manajemen Rumah Sakit (SIMRS) dan Elektronik Rekam Medis (EMR) terlengkap di Indonesia. Terintegrasi SatuSehat Kemenkes RI, BPJS Kesehatan, terstandarisasi HL7 FHIR. Cocok untuk rumah sakit, puskesmas, dan klinik. Tersedia layanan whitelabel.",
+    "SIMRS.ID menghubungkan pelayanan, menguatkan manajemen, dan memajukan kesehatan. Satu sistem untuk praktik mandiri, klinik, hingga rumah sakit kelas A, selaras PMK 24/2022, PMK 6/2026, BPJS Kesehatan, dan SATUSEHAT.",
   keywords: [
+    "SIMRS.ID",
     "SIMRS",
     "Sistem Informasi Manajemen Rumah Sakit",
     "EMR",
-    "Elektronik Rekam Medis",
-    "Electronic Medical Record",
     "Rekam Medis Elektronik",
     "RME",
     "SIM Klinik",
-    "SIM Puskesmas",
-    "SatuSehat",
+    "SATUSEHAT",
     "BPJS Kesehatan",
     "HL7 FHIR",
-    "SIMRS Indonesia",
-    "software rumah sakit",
-    "aplikasi rumah sakit",
-    "aplikasi klinik",
-    "e-rekam medis",
-    "bridging BPJS",
-    "whitelabel SIMRS",
-    "SIMRS.ID",
+    "PMK 24/2022",
+    "PMK 6/2026",
   ],
   authors: [{ name: "SIMRS.ID", url: "https://simrs.id" }],
   creator: "SIMRS.ID",
@@ -59,9 +51,9 @@ export const metadata: Metadata = {
     locale: "id_ID",
     url: "https://simrs.id",
     siteName: "SIMRS.ID",
-    title: "SIMRS.ID - Sistem Informasi Rumah Sakit & Rekam Medis Elektronik #1 di Indonesia",
+    title: "SIMRS.ID — Teknologi Terintegrasi yang Mudah, Lengkap dan Sesuai Regulasi",
     description:
-      "Platform SIMRS dan EMR terlengkap di Indonesia. Terintegrasi SatuSehat, BPJS Kesehatan, dan terstandarisasi HL7 FHIR. Melayani 50+ rumah sakit dan 2.000+ pengguna aktif.",
+      "Satu Sistem untuk Semua. Mudah, Efisien, Lengkap, dan Sesuai Regulasi Kesehatan Indonesia (PMK 24/2022, PMK 6/2026, BPJS Kesehatan, SATUSEHAT).",
     images: [
       {
         url: "/hero_simrs.png",
@@ -73,9 +65,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "SIMRS.ID - SIMRS & EMR Terbaik di Indonesia",
+    title: "SIMRS.ID — Sistem Informasi Manajemen Rumah Sakit & RME",
     description:
-      "Platform Sistem Informasi Rumah Sakit dan Elektronik Rekam Medis terlengkap. Terintegrasi SatuSehat & BPJS Kesehatan.",
+      "Teknologi Terintegrasi yang Mudah, Lengkap dan Sesuai Regulasi. Selaras SATUSEHAT & BPJS Kesehatan.",
     images: ["/hero_simrs.png"],
   },
   alternates: {
